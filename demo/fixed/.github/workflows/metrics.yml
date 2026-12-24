@@ -1,0 +1,11 @@
+name: metrics
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Build metrics stay in the job log"

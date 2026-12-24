@@ -1,0 +1,13 @@
+name: case
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sSfO https://downloads.example/tool.tar.gz
+          ./deploy --token "$TOKEN"
+        env:
+          TOKEN: ${{ secrets.TOKEN }}

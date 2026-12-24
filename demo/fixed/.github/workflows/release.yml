@@ -1,0 +1,14 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: demo-vendor/setup-tool@5e3809e276a4412664164d121064d8f1db2fb436
+        with:
+          token: ${{ secrets.PUBLISH_TOKEN }}

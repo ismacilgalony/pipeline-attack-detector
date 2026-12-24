@@ -1,0 +1,9 @@
+[[allow]]
+path = "demo/vulnerable/*"
+rule = "exposed-secret"
+reason = "Fake password for the attack demo"
+
+[[allow]]
+path = "simulator/runner.py"
+rule = "exposed-secret"
+reason = "Fake tokens for the attack demo"

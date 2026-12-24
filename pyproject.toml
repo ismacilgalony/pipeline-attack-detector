@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pipeline-attack-detector"
+version = "0.1.0"
+description = "Finds attack paths in GitHub Actions workflows and maps them to MITRE ATT&CK"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+  "PyYAML>=6.0.2",
+  "secrets-scanner @ git+https://github.com/ismacilgalony/secrets-scanner@08194e7a943c2db6896362992bd3e5035249046c",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+pipeline-detector = "pipeline_detector.cli:main"
+
+[tool.setuptools]
+packages = ["pipeline_detector"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

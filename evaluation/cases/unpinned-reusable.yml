@@ -1,0 +1,7 @@
+name: case
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    uses: vendor/flows/.github/workflows/build.yml@main

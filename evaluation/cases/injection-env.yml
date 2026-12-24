@@ -1,0 +1,11 @@
+name: case
+on: issues
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ env.BODY }}"
+        env:
+          BODY: ${{ github.event.issue.body }}

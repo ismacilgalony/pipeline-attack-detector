@@ -1,0 +1,9 @@
+name: case
+on: issues
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ contains(github.event.issue.title, 'bug') }}"

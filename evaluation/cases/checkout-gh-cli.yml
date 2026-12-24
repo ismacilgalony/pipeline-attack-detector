@@ -1,0 +1,13 @@
+name: case
+on: issue_comment
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          gh pr checkout "$NUMBER"
+          make test
+        env:
+          NUMBER: ${{ github.event.issue.number }}

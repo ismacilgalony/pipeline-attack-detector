@@ -1,0 +1,10 @@
+name: case
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: vendor/build:latest
+    steps:
+      - run: make

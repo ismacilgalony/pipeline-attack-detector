@@ -1,0 +1,13 @@
+name: case
+on: issues
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - id: read
+        run: echo "title=$TITLE" >> "$GITHUB_OUTPUT"
+        env:
+          TITLE: ${{ github.event.issue.title }}
+      - run: echo "${{ steps.read.outputs.title }}"

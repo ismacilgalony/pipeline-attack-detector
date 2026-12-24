@@ -1,0 +1,12 @@
+name: case
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -H "Authorization: Bearer $TOKEN" https://api.hosting.example/deploy
+        env:
+          TOKEN: ${{ secrets.TOKEN }}

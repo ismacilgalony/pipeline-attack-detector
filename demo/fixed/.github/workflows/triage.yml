@@ -1,0 +1,14 @@
+name: triage
+on:
+  issues:
+    types: [opened]
+permissions:
+  issues: write
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "New issue $TITLE"
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          TRIAGE_TOKEN: ${{ secrets.TRIAGE_TOKEN }}

@@ -1,0 +1,13 @@
+name: case
+on: push
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: make test
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - run: make release

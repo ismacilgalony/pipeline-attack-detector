@@ -1,0 +1,16 @@
+name: case
+on: 
+  workflow_run:
+    workflows: [test]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          gh run download "$RUN" --name build
+          ./build/report
+        env:
+          RUN: ${{ github.event.workflow_run.id }}

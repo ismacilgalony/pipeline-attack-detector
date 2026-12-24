@@ -1,0 +1,235 @@
+[unpinned-tag]
+rule = "unpinned-action"
+description = "Third-party action pinned to a tag"
+
+[unpinned-branch]
+rule = "unpinned-action"
+description = "Action pinned to a branch"
+
+[unpinned-short-sha]
+rule = "unpinned-action"
+description = "Action pinned to a shortened commit SHA"
+
+[unpinned-docker]
+rule = "unpinned-action"
+description = "Docker action using a tag"
+
+[unpinned-reusable]
+rule = "unpinned-action"
+description = "Reusable workflow pinned to a branch"
+
+[unpinned-container]
+rule = "unpinned-action"
+description = "Job container image using a tag"
+
+[unpinned-install-script]
+rule = "unpinned-action"
+description = "Script downloaded and run on every build"
+
+[permissions-write-all]
+rule = "excessive-permissions"
+description = "write-all for the workflow"
+
+[permissions-missing]
+rule = "excessive-permissions"
+description = "No permissions set anywhere"
+
+[permissions-shared]
+rule = "excessive-permissions"
+description = "Two jobs share a write scope"
+
+[permissions-outsider]
+rule = "excessive-permissions"
+description = "Issue comment starts a job that can write code"
+
+[permissions-unused]
+rule = "excessive-permissions"
+description = "Single job has a write scope it never uses"
+
+[checkout-head-sha]
+rule = "unsafe-checkout"
+description = "Pull request code checked out and tested"
+
+[checkout-merge-ref]
+rule = "unsafe-checkout"
+description = "Merge ref checked out"
+
+[checkout-env-ref]
+rule = "unsafe-checkout"
+description = "Ref hidden behind an environment variable"
+
+[checkout-brackets]
+rule = "unsafe-checkout"
+description = "Ref written with bracket syntax"
+
+[checkout-gh-cli]
+rule = "unsafe-checkout"
+description = "GitHub CLI checks out the pull request"
+
+[checkout-workflow-run]
+rule = "unsafe-checkout"
+description = "workflow_run checks out the triggering commit"
+
+[checkout-step-output]
+rule = "unsafe-checkout"
+description = "Ref passed through a step output"
+
+[checkout-artifact]
+rule = "unsafe-checkout"
+description = "Program from a pull request artifact is run"
+
+[injection-title]
+rule = "script-injection"
+description = "Pull request title in a shell script"
+
+[injection-branch]
+rule = "script-injection"
+description = "Branch name in a shell script"
+
+[injection-github-script]
+rule = "script-injection"
+description = "Comment body in actions/github-script"
+
+[injection-env]
+rule = "script-injection"
+description = "Issue body reached through env in an expression"
+
+[injection-commit]
+rule = "script-injection"
+description = "Commit message in a shell script"
+
+[injection-eval]
+rule = "script-injection"
+description = "Safe variable passed to eval"
+
+[injection-step-output]
+rule = "script-injection"
+description = "Issue title passed through a step output"
+
+[exfil-curl]
+rule = "secret-exfiltration"
+description = "curl posts a secret"
+
+[exfil-direct]
+rule = "secret-exfiltration"
+description = "Secret written straight into the command"
+
+[exfil-encoded]
+rule = "secret-exfiltration"
+description = "Secret encoded and stored in a variable first"
+
+[exfil-file]
+rule = "secret-exfiltration"
+description = "Secret saved to a file in one step and uploaded in the next"
+
+[exfil-env-dump]
+rule = "secret-exfiltration"
+description = "Whole environment piped to curl"
+
+[exfil-dns]
+rule = "secret-exfiltration"
+description = "Secret placed in a subdomain"
+
+[exfil-lookalike]
+rule = "secret-exfiltration"
+description = "Address that starts with github.com but is not GitHub"
+
+[exfil-split-url]
+rule = "secret-exfiltration"
+description = "Address built from two shell variables"
+
+[exfil-python]
+rule = "secret-exfiltration"
+description = "Multi-line Python script sends a secret"
+
+[exfil-gist]
+rule = "secret-exfiltration"
+description = "Secret uploaded to a GitHub gist"
+
+[exfil-script-file]
+rule = "secret-exfiltration"
+description = "Upload hidden in a script file"
+
+[safe-pinned]
+rule = ""
+description = "Everything pinned with read access"
+
+[safe-docker-digest]
+rule = ""
+description = "Docker action pinned to a digest"
+
+[safe-local-action]
+rule = ""
+description = "Action from the same repository"
+
+[safe-release-job]
+rule = ""
+description = "Write access limited to one job"
+
+[safe-labeler]
+rule = ""
+description = "pull_request_target that never checks out code"
+
+[safe-base-checkout]
+rule = ""
+description = "pull_request_target that checks out the base branch"
+
+[safe-same-repo]
+rule = ""
+description = "Checkout limited to branches of the same repository"
+
+[safe-local-syntax]
+rule = ""
+description = "Local action written with the $/ syntax"
+
+[safe-data-checkout]
+rule = ""
+description = "Pull request code is only counted, never run"
+
+[safe-label-gate]
+rule = ""
+description = "Checkout allowed after a maintainer adds a label"
+
+[safe-title-env]
+rule = ""
+description = "Title passed through env and quoted"
+
+[safe-contains]
+rule = ""
+description = "Title only used in a true or false test"
+
+[safe-number]
+rule = ""
+description = "Pull request number in a script"
+
+[safe-download]
+rule = ""
+description = "Download with no secret involved"
+
+[safe-github-api]
+rule = ""
+description = "Token sent to the GitHub API"
+
+[safe-webhook-secret]
+rule = ""
+description = "The secret is the webhook address"
+
+[safe-local-secret]
+rule = ""
+description = "Secret used by a local command"
+
+[safe-vendor-api]
+rule = ""
+description = "Deploy token sent to the hosting provider it belongs to"
+
+[safe-registry-login]
+rule = ""
+description = "Registry address and password given to a pinned login action"
+
+[safe-unrelated-line]
+rule = ""
+description = "Secret and an unrelated download in the same step"
+
+[safe-reusable]
+rule = ""
+description = "Reusable workflow pinned to a commit SHA"

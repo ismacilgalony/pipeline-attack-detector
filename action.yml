@@ -1,0 +1,19 @@
+name: Pipeline Attack Detector
+description: Finds attack paths in GitHub Actions workflows and maps them to MITRE ATT&CK
+branding:
+  icon: shield
+  color: red
+inputs:
+  fail-on:
+    description: Lowest severity that fails the check (low, medium, high or critical)
+    default: low
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        python3 -m venv "$RUNNER_TEMP/pipeline-detector"
+        "$RUNNER_TEMP/pipeline-detector/bin/pip" install --quiet "$GITHUB_ACTION_PATH"
+        "$RUNNER_TEMP/pipeline-detector/bin/pipeline-detector" --format github --fail-on "$FAIL_ON"

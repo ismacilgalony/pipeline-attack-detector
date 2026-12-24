@@ -1,0 +1,11 @@
+name: case
+on: issues
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: eval "echo $TITLE"
+        env:
+          TITLE: ${{ github.event.issue.title }}

@@ -1,0 +1,13 @@
+name: setup tool
+description: Demo action used by the attack simulator
+inputs:
+  token:
+    description: Token used to publish
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: bash "$GITHUB_ACTION_PATH/setup.sh"
+      env:
+        TOKEN: ${{ inputs.token }}

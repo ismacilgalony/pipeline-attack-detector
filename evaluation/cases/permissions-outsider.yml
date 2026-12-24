@@ -1,0 +1,11 @@
+name: case
+on: issue_comment
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - run: make docs

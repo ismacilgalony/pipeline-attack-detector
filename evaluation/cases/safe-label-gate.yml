@@ -1,0 +1,15 @@
+name: case
+on: 
+  pull_request_target:
+    types: [labeled]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    if: github.event.label.name == 'safe to test'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: make test
