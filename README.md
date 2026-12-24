@@ -11,7 +11,7 @@ Finds the ways an attacker could take over a GitHub Actions pipeline. Each findi
 
 The rules come from a [threat model](THREAT_MODEL.md) of a deliberately vulnerable demo pipeline. Each attack was then run against that demo to check that it works and that the tool catches it.
 
-**Authors:** Claude / Ismacil Galony. Built with AI assistance.
+**Authors:** Claude // Ismacil Galony. Built with AI assistance.
 
 ## What it finds
 
